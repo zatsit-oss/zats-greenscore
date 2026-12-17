@@ -245,5 +245,10 @@ const fullTitle = `${title} | Zats Green Score`;
         </div>
     </div>
 </footer>
+<!-- Toast live regions: present from page load so the first toast is announced -->
+<div id="toast-container">
+    <div id="toast-region-polite" class="toast-region" role="status" aria-live="polite"></div>
+    <div id="toast-region-alert" class="toast-region" role="alert"></div>
+</div>
 </body>
 </html>

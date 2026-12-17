@@ -39,6 +39,7 @@ import {
   parseProjectsFile,
   detectNameConflicts,
   applyImport,
+  loadSampleProject,
   EXPORT_FORMAT,
   EXPORT_VERSION
 } from '../../../src/services/project-transfer-service'
@@ -263,6 +264,48 @@ describe('project-transfer-service', () => {
       expect(all).toHaveLength(2)
       const ids = all.map(p => p.id)
       expect(new Set(ids).size).toBe(2)
+    })
+  })
+  describe('loadSampleProject', () => {
+    // Loaded lazily so the rest of this file still runs before the module exists.
+    const getSample = async () => (await import('../../../src/data/sample-project')).SAMPLE_PROJECT
+
+    it('adds exactly one project named like the sample on empty storage', async () => {
+      const sample = await getSample()
+      const summary = await loadSampleProject()
+      expect(summary).toEqual({added: 1, overwritten: 0, skipped: 0})
+      const all = storage.getAllProjects()
+      expect(all).toHaveLength(1)
+      expect(all[0].name).toBe(sample.name)
+    })
+
+    it('stamps the loaded sample with the current app version', async () => {
+      await loadSampleProject()
+      const loaded = storage.getAllProjects()[0] as unknown as Project
+      expect(loaded.appVersion).toBe(APP_VERSION)
+    })
+
+    it('leaves an unrelated existing project untouched, even when it shares the sample id', async () => {
+      const sample = await getSample()
+      const existing = makeProject({id: sample.id, name: 'My own project', description: 'mine'})
+      setMockProjects([existing])
+
+      await loadSampleProject()
+
+      const all = storage.getAllProjects()
+      expect(all).toHaveLength(2)
+      expect(all.find(p => p.name === 'My own project')).toEqual(existing)
+    })
+
+    it('skips and overwrites nothing when a project with the sample name already exists', async () => {
+      const sample = await getSample()
+      const existing = makeProject({id: 'user-id', name: sample.name, description: 'user edited'})
+      setMockProjects([existing])
+
+      const summary = await loadSampleProject()
+
+      expect(summary).toEqual({added: 0, overwritten: 0, skipped: 1})
+      expect(storage.getAllProjects()).toEqual([existing])
     })
   })
 })

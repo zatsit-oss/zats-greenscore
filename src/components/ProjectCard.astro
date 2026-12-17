@@ -21,6 +21,8 @@ if (isCompleted) {
 }
 
 const linkHref = "#";
+// Screen reader prefix read before the project name in the card link
+const viewLabel = "View project details: ";
 ---
 
 <div
@@ -68,10 +70,12 @@ const linkHref = "#";
             </div>
         </div>
     </div>
-    <h2
-            class="project-name text-xl font-semibold mb-2 text-[var(--color-text)]"
-    >
-        Project Name
+    <h2 class="text-xl font-semibold mb-2 text-[var(--color-text)]">
+        <!-- Stretched link (::after covers the card): its name is the project name, unique per card -->
+        <a
+                href={linkHref}
+                class="project-card-link focus:outline-none after:absolute after:inset-0 after:z-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-[var(--color-primary)]"
+        ><span class="sr-only">{viewLabel}</span><span class="project-name">Project Name</span></a>
     </h2>
     <p
             class="project-desc text-sm text-[var(--color-text-muted)] leading-relaxed mb-6 line-clamp-2 overflow-hidden"
@@ -103,12 +107,4 @@ const linkHref = "#";
             </span>
         </div>
     </div>
-    <!-- Stretched link covering the entire card -->
-    <a
-            href={linkHref}
-            class="project-card-link absolute inset-0 z-0"
-            aria-label={isCompleted ? "View project details" : "View project"}
-    >
-        <span class="sr-only">{isCompleted ? "View Details" : "View Project"}</span>
-    </a>
 </div>

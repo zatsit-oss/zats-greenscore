@@ -188,7 +188,8 @@ const evaluationTypes = getAvailableEvaluationTypes()
             exportAllProjects,
             parseProjectsFile,
             detectNameConflicts,
-            applyImport
+            applyImport,
+            loadSampleProject
         } from '../services/project-transfer-service'
         import type {ImportSummary} from '../services/project-transfer-service'
         import {downloadTextFile, readTextFile} from '../utils/file'
@@ -435,7 +436,23 @@ const evaluationTypes = getAvailableEvaluationTypes()
             openModal(conflictModal, cancelConflictBtn as HTMLElement)
         }
 
+        // --- Sample project ---
+        const handleLoadSample = async () => {
+            try {
+                const summary = await loadSampleProject()
+                if (summary.added) {
+                    showToast('Sample project loaded.', 'success')
+                    loadWithFilter()
+                } else {
+                    showToast('The sample project is already loaded.', 'info')
+                }
+            } catch {
+                showToast('Failed to load the sample project.', 'error')
+            }
+        }
+
         // Wiring
+        document.getElementById('sampleBtnHero')?.addEventListener('click', handleLoadSample)
         exportBtn?.addEventListener('click', handleExport)
         importBtn?.addEventListener('click', openImportModal)
         importBtnHero?.addEventListener('click', openImportModal)
