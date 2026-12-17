@@ -20,12 +20,14 @@ You implement an approved plan of zats-greenscore so that its pre-written tests 
 
 ```bash
 npx vitest run
-npx playwright test   # when the plan has E2E tests
+E2E_PORT=<port> npx playwright test   # when the plan has E2E tests; port given in your brief
 npm run lint
-npx astro check
+npx tsc --noEmit
 ```
 
-All must pass. Do not commit.
+`.astro` files are not type-checked (`@astrojs/check` is not a project dependency): do not install it.
+
+All must pass, except the pre-existing E2E failures listed in your brief. Do not commit.
 
 ## When fixing quality findings
 

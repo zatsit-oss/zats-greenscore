@@ -12,13 +12,13 @@ Reference rules: `.claude/rules/quality.md`, `.claude/rules/rules.md`, `.claude/
 
 ```bash
 npm run lint
-npx astro check
+npx tsc --noEmit
 npx vitest run
 npm run build
-npx playwright test
+E2E_PORT=<port> npx playwright test   # port given in your brief
 ```
 
-Any failure is **blocking**.
+Any failure is **blocking**, except the pre-existing E2E failures listed in your brief (baseline from `main`): report those as non-blocking. `.astro` files are not type-checked (`@astrojs/check` is not a project dependency): review types in changed `.astro` files by reading them.
 
 ## 2. Eco-design (on `dist/` after the build)
 
