@@ -3,6 +3,7 @@ import {
   calculateProjectScore,
   getRankingScore,
   calculateScoresBySection,
+  evaluateFormula,
   type Question,
   type Answers
 } from '../../../src/utils/apigreenscore-scoring'
@@ -161,5 +162,40 @@ describe('calculateScoresBySection', () => {
     const arch = result.find(s => s.section === 'Architecture')
     expect(arch!.score).toBe(0)
     expect(arch!.earnedPoints).toBe(0)
+  })
+})
+
+describe('evaluateFormula', () => {
+  it('evaluates the formulas used in the API Green Score data', () => {
+    expect(evaluateFormula('(x * 50) - 50', 2)).toBe(50)
+    expect(evaluateFormula('(1 - (x / 100)) * 100', 30)).toBeCloseTo(70)
+  })
+
+  it('applies operator precedence and parentheses', () => {
+    expect(evaluateFormula('2 + 3 * 4', 0)).toBe(14)
+    expect(evaluateFormula('(2 + 3) * 4', 0)).toBe(20)
+    expect(evaluateFormula('10 - 4 - 3', 0)).toBe(3)
+    expect(evaluateFormula('x / 4 / 2', 16)).toBe(2)
+  })
+
+  it('handles unary minus, decimals and negative x', () => {
+    expect(evaluateFormula('-x + 1.5', 2)).toBe(-0.5)
+    expect(evaluateFormula('x * 2', -3)).toBe(-6)
+    expect(evaluateFormula('.5 * x', 4)).toBe(2)
+  })
+
+  it('rejects anything that is not plain arithmetic', () => {
+    expect(() => evaluateFormula('alert(1)', 0)).toThrow()
+    expect(() => evaluateFormula('x; x', 0)).toThrow()
+    expect(() => evaluateFormula('(x + 1', 0)).toThrow()
+    expect(() => evaluateFormula('x +', 0)).toThrow()
+    expect(() => evaluateFormula('', 0)).toThrow()
+  })
+})
+
+describe('calculateProjectScore with invalid formulas', () => {
+  it('scores 0 for a question whose formula cannot be evaluated', () => {
+    const questions = [makeQuestion({ id: 'q1', points: 1000, formula: 'alert(1)' })]
+    expect(calculateProjectScore({ q1: 50 }, questions).points).toBe(0)
   })
 })
