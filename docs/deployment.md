@@ -90,8 +90,9 @@ docker run -d -p 8080:80 zats-greenscore
 The image builds the site with Node 22, then serves `./dist/` with nginx. The
 nginx configuration:
 
-- uses relative redirects (`/doc` to `/doc/`), so it works behind a reverse
-  proxy or a mapped port;
+- serves each page at its bare path without redirecting (`/doc` serves
+  `doc/index.html`), like the Cellar aliases; any other redirect stays relative,
+  so it works behind a reverse proxy or a mapped port;
 - compresses HTML, CSS, JS, JSON and SVG with gzip;
 - applies the same cache policy as Cellar: hashed `/_astro/*` assets immutable
   for 1 year, everything else revalidated;
