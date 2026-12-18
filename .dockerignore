@@ -6,3 +6,8 @@ README.md
 .env
 .DS_Store
 *.log
+src-tauri/target
+playwright-report
+test-results
+graphify-out
+coverage
