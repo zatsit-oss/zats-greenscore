@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Project backup: export all projects to a JSON file and import them back, from a file or pasted JSON, with a single overwrite / skip choice for name conflicts (#56)
+- Sample project: a "Load a sample project" button on the empty dashboard loads a fictitious project with both evaluations completed (#76)
+- App version displayed in the footer, linked to the release notes (#54)
+- `/resolve-issue` workflow for AI coding agents (design with human approval, TDD, implementation, quality gate), and an `E2E_PORT` variable to run E2E tests on another port (#75)
+
+### Changed
+
+- Production hosting moved from Google Cloud to Clever Cloud Cellar; Firebase Hosting is kept for pull request previews, the GCP workflow is deprecated and manual only (#58)
+- Docker image made usable for self-hosting: relative redirects, gzip for CSS and JS, the same cache policy as production, security headers and Content-Security-Policy
+- Agent guidance moved to `AGENTS.md`, README badges added (#74)
+
+### Fixed
+
+- API Green Score: formulas are evaluated without `new Function`, so the score stays correct under a Content-Security-Policy without `'unsafe-eval'` (#78)
+- Accessibility: toasts are announced by screen readers through live regions present from page load, and each project card link has a unique accessible name ("View project details: <name>") (#76)
+
+### Documentation
+
+- User guide: the FAQ no longer says export is planned; it documents backup, import and the sample project
+- Project management spec rewritten for multi-evaluation projects; README, deployment guide (Docker self-hosting) and agent rules updated
+
 ## [1.1.1] - 2026-06-08
 
 ### Fixed

@@ -52,12 +52,15 @@ ci(desktop): add release workflow for tauri
 ### Component Organization
 ```
 src/components/
-├── audit/              # Audit-specific components
-│   ├── AuditStepper.astro
-│   ├── AuditSection.astro
-│   └── AuditQuestion.astro
-├── ProjectCard.astro   # Shared components
+├── audit/                      # Audit-specific components
+│   ├── AuditStepper.astro      # Shared by both frameworks
+│   ├── AuditNavigation.astro
+│   ├── apigreenscore/          # ApiGreenScoreSection, ApiGreenScoreQuestion
+│   └── eroom/                  # EroomSection, EroomQuestion, EroomImpactBadge
+├── ProjectCard.astro           # Shared components
 ├── ScoreBadge.astro
+├── WelcomeHero.astro
+├── BarChart.astro, RadarChart.astro
 └── ThemeToggle.astro
 ```
 
@@ -95,7 +98,9 @@ export type ScoreRanking = "A" | "B" | "C" | "D" | "E"
 
 ### Pages
 - `src/pages/index.astro` - Home page
-- `src/pages/audit.astro` - Audit questionnaire
+- `src/pages/audit-apigreenscore.astro` - API Green Score questionnaire
+- `src/pages/audit-eroom.astro` - EROOM questionnaire
+- `src/pages/doc.astro`, `src/pages/about.astro` - User guide and about page
 - `src/pages/projects/new.astro` - Create project
 - `src/pages/projects/view.astro` - View project details
 
@@ -104,7 +109,8 @@ export type ScoreRanking = "A" | "B" | "C" | "D" | "E"
 - Questions JSON: `src/data/apigreenscore-survey-questions.json`, `src/data/eroom-data-model-1-1.json`
 
 ### Utils
-- Scoring logic: `src/utils/scoring.ts`
+- Scoring logic: `src/utils/apigreenscore-scoring.ts`, `src/utils/eroom-scoring.ts`
+- File download/upload helpers: `src/utils/file.ts`
 - UI helpers: `src/utils/ui.ts`
 - Notifications: `src/utils/toast.ts`
 
