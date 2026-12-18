@@ -328,7 +328,8 @@ describe('hasAdvancedAnswers', () => {
   })
 
   it('ignores null/undefined answers', () => {
-    const answers = { adv1: null, adv2: undefined as unknown as string }
+    // Simulates corrupted stored data, which the type would otherwise reject
+    const answers = { adv1: null, adv2: undefined } as unknown as Parameters<typeof hasAdvancedAnswers>[0]
     expect(hasAdvancedAnswers(answers, [standardCat])).toBe(false)
   })
 
