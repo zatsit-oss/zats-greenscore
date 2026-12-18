@@ -64,6 +64,16 @@ curl -sSL --max-time 20 "https://drive.google.com/embeddedfolderview?id=10gcaVlU
 - Our data (`src/data/eroom-data-model-1-1.json`) comes from the **English** template: a modification date after `eroom.syncedAt` on that file means the content may have changed without a version bump. Changes on the French template alone do not affect us.
 - Dates without a year belong to the current year.
 
+Also watch https://github.com/Boavizta/eroom ("Agent EROOM", created 2026-08). It is not the referential: it is audit tooling built on top of EOF, self-declared as work in progress not validated by Boavizta, and has no license file (nothing can be copied from it). It is where EROOM activity shows first, so a new EOF version or a change to the criteria may appear there before the Drive folder.
+
+```bash
+gh api 'repos/Boavizta/eroom/commits?per_page=10' --jq '.[] | .commit.author.date[0:10] + " " + (.commit.message|split("\n")[0])'
+gh api repos/Boavizta/eroom/contents/CHANGELOG.md --jq .content | base64 -d | head -30
+gh api repos/Boavizta/eroom/license --jq .license.spdx_id   # 404 or NOASSERTION: still no license
+```
+
+Report a mention of a new EOF version (`EOF-V.1.2`, `V2`...), a change in the number of criteria, or a license being added. Tooling releases of the agent itself (its own version, currently 1.2.1) are not framework changes.
+
 ## 4. Report
 
 Give one line per framework with: embedded version, latest upstream version, status (up to date / new version / modified since sync / source unreachable), plus links to what changed (commits, files). End with the recommended next step. Do not open issues or edit files without asking.
