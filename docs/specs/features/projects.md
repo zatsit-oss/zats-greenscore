@@ -77,6 +77,13 @@ type Ranking = "A" | "B" | "C" | "D" | "E"
 - Confirmation required
 - Permanent deletion (no trash bin)
 
+### Sample project
+
+- The welcome hero (empty dashboard) offers a "Load a sample project" button
+- The sample (`src/data/sample-project.ts`) is one project with fictional answers: a completed API Green Score evaluation (grade B) and a completed EROOM evaluation (grade C, quick diagnosis filled)
+- Its data is loaded lazily on click and added through the import merge, stamped with the current app version
+- It is a normal project: it can be edited, exported and deleted; it is skipped if a project with the same name already exists
+
 ## User journey
 
 ### First launch

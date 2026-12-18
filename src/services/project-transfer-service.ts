@@ -188,3 +188,17 @@ export function applyImport(
 
     return summary;
 }
+
+// ============================================================================
+// SAMPLE PROJECT
+// ============================================================================
+
+/**
+ * Add the sample project through the import merge: skipped if a project with
+ * the same name exists, never overwrites user data.
+ */
+export async function loadSampleProject(): Promise<ImportSummary> {
+    // Lazy chunk: sample data is only downloaded when the user asks for it.
+    const {SAMPLE_PROJECT} = await import('../data/sample-project');
+    return applyImport([{...SAMPLE_PROJECT, appVersion: APP_VERSION}], false);
+}

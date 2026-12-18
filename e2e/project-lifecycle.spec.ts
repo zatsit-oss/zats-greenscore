@@ -106,4 +106,108 @@ test.describe('Project Lifecycle', () => {
     // Should stay on the same page (HTML5 validation)
     await expect(page).toHaveURL(/\/projects\/new/);
   });
+  test('toasts are announced to screen readers through a live region', async ({ page }) => {
+    // Any toast works; an empty import is the shortest existing path to one.
+    await page.goto('/');
+    await page.click('#importBtnHero');
+    await page.click('#confirmImportBtn');
+
+    const toast = page.locator('.toast', { hasText: 'Select a file or paste JSON content.' });
+    await expect(toast).toBeVisible();
+    const isInLiveRegion = await toast.evaluate((el) => {
+      for (let node: Element | null = el; node; node = node.parentElement) {
+        const live = node.getAttribute('aria-live');
+        const role = node.getAttribute('role');
+        if (live === 'polite' || live === 'assertive' || role === 'status' || role === 'alert') return true;
+      }
+      return false;
+    });
+    expect(isInLiveRegion).toBe(true);
+  });
+
+  test.describe('Sample project', () => {
+    const SAMPLE_NAME = 'Sample project: Weather API';
+    const sampleButton = (page: import('@playwright/test').Page) =>
+      page.getByRole('button', { name: 'Load a sample project' });
+
+    test('welcome hero offers a keyboard reachable "Load a sample project" button', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('#welcomeHero')).toBeVisible();
+      await expect(sampleButton(page)).toBeVisible();
+
+      // Tab through the page until the button receives focus.
+      let focused = false;
+      for (let i = 0; i < 40 && !focused; i++) {
+        await page.keyboard.press('Tab');
+        focused = await sampleButton(page).evaluate((el) => el === document.activeElement).catch(() => false);
+      }
+      expect(focused).toBe(true);
+    });
+
+    test('loading the sample adds one project, hides the hero and shows a success toast', async ({ page }) => {
+      await page.goto('/');
+      await sampleButton(page).focus();
+      await page.keyboard.press('Enter');
+
+      await expect(page.locator('#projectsGrid').getByText(SAMPLE_NAME)).toBeVisible();
+      await expect(page.locator('#welcomeHero')).toBeHidden();
+      await expect(page.locator('.toast-success', { hasText: 'Sample project loaded.' })).toBeVisible();
+
+      const storedNames = await page.evaluate(() =>
+        (JSON.parse(localStorage.getItem('projects') ?? '[]') as Array<{ name: string }>).map((p) => p.name)
+      );
+      expect(storedNames).toEqual([SAMPLE_NAME]);
+    });
+
+    test('no sample button on a non-empty dashboard', async ({ page }) => {
+      await page.goto('/');
+      await sampleButton(page).click();
+      await expect(page.locator('#projectsGrid').getByText(SAMPLE_NAME)).toBeVisible();
+
+      await page.reload();
+      await expect(page.locator('#projectsGrid').getByText(SAMPLE_NAME)).toBeVisible();
+      await expect(sampleButton(page)).toHaveCount(0);
+    });
+
+    test('project view shows both completed evaluations with their scores', async ({ page }) => {
+      await page.goto('/');
+      await sampleButton(page).click();
+      await page.locator('#projectsGrid a', { hasText: SAMPLE_NAME }).first().click();
+
+      await expect(page).toHaveURL(/\/projects\/view\?id=/);
+      await expect(page.locator('#projectName')).toContainText(SAMPLE_NAME);
+
+      // API Green Score: score and section chart
+      await page.getByLabel('Evaluation:').selectOption('apigreenscore');
+      await expect(page.locator('#projectStatus')).toHaveText(/completed/i);
+      await expect(page.locator('#projectScore')).toHaveText(/^\d+$/);
+      await expect(page.locator('#chartCard')).toBeVisible();
+
+      // EROOM: quick diagnosis card, advanced score and radar
+      await page.getByLabel('Evaluation:').selectOption('eroom');
+      await expect(page.locator('#projectStatus')).toHaveText(/completed/i);
+      await expect(page.locator('#preliminaryCard')).toBeVisible();
+      await expect(page.locator('#preliminaryScore')).toHaveText(/^\d+$/);
+      await expect(page.locator('#projectScore')).toHaveText(/^\d+$/);
+      await expect(page.locator('#chartCard')).toBeVisible();
+    });
+
+    test('deleting the sample brings the hero back and the sample can be loaded again', async ({ page }) => {
+      await page.goto('/');
+      await sampleButton(page).click();
+      await page.locator('#projectsGrid a', { hasText: SAMPLE_NAME }).first().click();
+      await expect(page).toHaveURL(/\/projects\/view\?id=/);
+
+      await page.click('#deleteBtn');
+      await expect(page.locator('#deleteModal')).toBeVisible();
+      await page.click('#confirmDeleteBtn');
+
+      await expect(page).toHaveURL('/');
+      await expect(page.locator('#welcomeHero')).toBeVisible();
+      await expect(sampleButton(page)).toBeVisible();
+
+      await sampleButton(page).click();
+      await expect(page.locator('#projectsGrid').getByText(SAMPLE_NAME)).toBeVisible();
+    });
+  });
 });
