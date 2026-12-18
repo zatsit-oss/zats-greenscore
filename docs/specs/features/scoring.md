@@ -144,7 +144,7 @@ Each question has an impact weight in the data model (Decisive = 3, Significant 
 | Significant | 2 | 1.5 |
 | Moderate | 1 | 1 |
 
-> **Note**: some descriptive fields of `metadata.scoring` (`scoreValue: "impactWeight"`, `maxScorePerQuestion`) still mention the raw impact weight; the `referenceImplementation` field of the same block and the code use the derived 2/1.5/1 weights.
+> **Note**: some descriptive fields of `metadata.scoring` still use the raw impact weight: `scoreValue: "impactWeight"`, `maxScorePerQuestion`, and the ease-of-change rules (`"impactWeight * 0.75"`, etc.). Its `formula` field does not express the rule that unanswered questions count in the maximum either. The `referenceImplementation` field of the same block and the code use the derived 2/1.5/1 weights and the rules described here.
 
 ### Category score (categories 1-6)
 
@@ -203,7 +203,7 @@ Global score across two standard categories with one Moderate question each: `im
 | 51-75 | Significant | Significant optimization potential |
 | 76-100 | High | High optimization potential - high priority |
 
-Bounds are inclusive (`score <= 25`, `<= 50`, `<= 75`). The `/doc` page shows the same scale from `src/data/doc-content.json` as 0-25%, 25-50%, 50-75%, 75-100%.
+Bounds are inclusive (`score <= 25`, `<= 50`, `<= 75`). The `/doc` page uses the same thresholds (0-25%, 25-50%, 50-75%, 75-100%, from `src/data/doc-content.json`), with slightly different wording for some levels.
 
 ### Ranking (A-E)
 
@@ -225,7 +225,7 @@ The quick diagnosis (category 0, 16 questions on a 1-5 scale) has its own score,
 Quick diagnosis score = round(sum of (5 - answer) / (number of questions x 4) x 100)
 ```
 
-- An answer of 1 means full optimization potential (4 out of 4), an answer of 5 none (0 out of 4).
+- In the code, an answer of 1 counts as full optimization potential (4 out of 4) and an answer of 5 as none (0 out of 4). The labels of the 1-5 scale do not all point in the same direction across questions; whether EOF intends 5 to always mean "no potential" is not verified against the EOF sheet.
 - Unanswered questions (and values outside 1-5) add 0 potential but still count in the denominator.
 - Example from the tests: answers 3, 4 and 5 on three questions give (2 + 1 + 0) / 12 = **25**.
 

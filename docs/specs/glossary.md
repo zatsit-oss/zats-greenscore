@@ -34,7 +34,7 @@ Weighting of a question in the score calculation. Each question has an associate
 What the EROOM score measures, as a percentage (0-100). Unlike the Green Score, **a higher score is worse**: it means more room for improvement. A low score means an already mature or efficient service.
 
 ### Quick diagnosis (preliminary diagnosis)
-Category 0 of EOF: 16 questions answered on a numeric scale from 1 to 5, each value having its own label. It produces a separate quick diagnosis score (stored as `preliminaryScore` on the evaluation) and a recommendation on whether to run the advanced diagnosis. It is not part of the global EROOM score. In the code, the generic concept is a "preliminary" step (`PreliminaryConfig` in `src/types/evaluation.ts`) whose label is "Quick Diagnosis".
+Category 0 of EOF: 16 questions answered on a numeric scale from 1 to 5 (some questions offer only 1, 3 and 5), each value having its own label. It produces a separate quick diagnosis score (stored as `preliminaryScore` on the evaluation) and a recommendation on whether to run the advanced diagnosis. It is not part of the global EROOM score. In the code, the generic concept is a "preliminary" step (`PreliminaryConfig` in `src/types/evaluation.ts`) whose label is "Quick Diagnosis".
 
 ### Advanced diagnosis
 Categories 1 to 6 of EOF, answered with qualitative statuses (see below):

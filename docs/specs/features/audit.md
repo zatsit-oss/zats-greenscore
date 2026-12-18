@@ -116,8 +116,8 @@ Each question has an `impactLevel` (Decisive, Significant or Moderate) and an `i
 
 ### Answer Options
 
-- **Quick diagnosis** (category 0): a value from 1 to 5, each with its own description (`evaluationScale` of the question).
-- **Standard** (categories 1-5): To Evaluate, Evaluation in progress, Strength confirmed, Improvement potential identified, Not applicable.
+- **Quick diagnosis** (category 0): a value from 1 to 5 (some questions, such as 0.13, offer only 1, 3 and 5), each with its own label (`evaluationScale` of the question).
+- **Standard** (categories 1-5): To Evaluate, Evaluation in progress, Strength confirmed, Improvement potential, Not applicable (UI labels from `STANDARD_ANSWER_OPTIONS` in `src/types/eroom.ts`).
 - **Ease of change** (category 6): To Evaluate, Evaluation in progress, Easy to change, Moderate effort, Hard to change, Not applicable.
 
 See the [glossary](../glossary.md#answer-statuses) for the stored values.
@@ -127,7 +127,7 @@ See the [glossary](../glossary.md#answer-statuses) for the stored values.
 1. An intro modal opens the questionnaire on the quick diagnosis (step 0).
 2. On step 0, the "Quick Evaluate" button saves the answers and the quick diagnosis score (`preliminaryScore`), then shows a result modal with the score and a recommendation (see [scoring](scoring.md#quick-diagnosis-score)).
 3. From that modal, the user can "Continue Advanced Diagnosis" (steps 1-6) or go "Back to Project". The quick diagnosis is not blocking (`blocking: false` in `src/types/evaluation.ts`).
-4. When the project already has a quick diagnosis score, the intro modal is skipped and the questionnaire opens on step 1.
+4. When the project already has a quick diagnosis score, the intro modal is skipped and the questionnaire opens on step 1. Note: submitting the evaluation always stores a `preliminaryScore` (0 when no quick diagnosis answer exists, `finalizeEroomEvaluation` in `src/services/evaluation-service.ts`), so after any submit the intro is skipped even if the quick diagnosis was never done.
 
 Steps can also be reached directly by clicking the stepper.
 
