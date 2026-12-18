@@ -22,6 +22,7 @@ Project-specific guidelines for AI assistants working on this codebase. `CLAUDE.
 | Project management | [docs/specs/features/projects.md](docs/specs/features/projects.md) |
 | ADR: Tauri desktop | [docs/specs/adr/001-tauri-desktop.md](docs/specs/adr/001-tauri-desktop.md) |
 | ADR: Clever Cloud Cellar hosting | [docs/specs/adr/002-clever-cloud-cellar-hosting.md](docs/specs/adr/002-clever-cloud-cellar-hosting.md) |
+| Deployment (Cellar, previews, Docker self-hosting) | [docs/deployment.md](docs/deployment.md) |
 
 ## Skills
 
@@ -50,7 +51,7 @@ src/
 ├── components/         # Astro components
 │   └── audit/          # Audit questionnaire components
 │       └── eroom/      # EROOM-specific components
-├── data/               # Static data (apigreenscore-survey-questions.json, eroom-data-model-1-1.json)
+├── data/               # Static data (survey questions, EROOM model, sample project, doc/about content)
 ├── layouts/            # Page layouts
 ├── pages/              # File-based routing
 │   └── projects/       # Project management pages
@@ -71,6 +72,10 @@ src-tauri/
 tests/                  # Unit tests (Vitest)
 e2e/                    # E2E tests (Playwright)
 public/                 # Static assets
+docs/                   # Specs, ADRs, deployment guide
+scripts/                # deploy-cellar.sh, verify_scoring.js
+plans/                  # Implementation plans (one per issue)
+.claude/                # rules/, skills/, agents/ (used by /resolve-issue)
 ```
 
 ## Key Rules Summary
@@ -96,7 +101,7 @@ public/                 # Static assets
 ### Deployment
 - **Clever Cloud Cellar** - Web production hosting (sovereign, French)
 - **Firebase Hosting** - PR preview deployments
-- **Docker** - Containerization
+- **Docker** - Self-hosting image (nginx), not used by the official deployment
 - **GitHub Actions** - CI/CD
 
 ## Data Model
@@ -117,6 +122,7 @@ interface Project {
 ### Storage
 - **Web**: LocalStorage (projects, evaluations)
 - **Questions**: Static JSON (`src/data/apigreenscore-survey-questions.json`, `src/data/eroom-data-model-1-1.json`)
+- **Sample project**: `src/data/sample-project.ts`, loaded on demand from the empty dashboard
 
 ## npm Scripts
 
@@ -130,5 +136,7 @@ npm run lint             # ESLint check
 npm run lint:fix         # ESLint auto-fix
 npm run test             # Unit tests (watch mode)
 npm run test:run         # Unit tests (single run)
-npm run test:e2e         # E2E tests (Playwright)
+npm run test:e2e         # E2E tests (Playwright); E2E_PORT=<port> to use another port than 4321
+npm run test:e2e:ui      # E2E tests in the Playwright UI
+npm run deploy:cellar    # Deploy dist/ to Clever Cloud Cellar (see docs/deployment.md)
 ```

@@ -8,7 +8,7 @@
 [![Tauri](https://img.shields.io/badge/Tauri-2.x-24c8d8?logo=tauri&logoColor=white)](https://tauri.app)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Playwright](https://img.shields.io/badge/Playwright-e2e-2ead33?logo=playwright&logoColor=white)](https://playwright.dev)
-[![Vitest](https://img.shields.io/badge/Vitest-165%20tests-6e9f18?logo=vitest&logoColor=white)](https://vitest.dev)
+[![Vitest](https://img.shields.io/badge/Vitest-unit%20tests-6e9f18?logo=vitest&logoColor=white)](https://vitest.dev)
 [![WCAG](https://img.shields.io/badge/WCAG-AA%20compliant-228b22)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![Site greenscore.zatsit.fr](https://img.shields.io/badge/site-greenscore.zatsit.fr-0f15fd)](https://greenscore.zatsit.fr)
 
@@ -24,7 +24,10 @@ A hybrid **web + desktop** application for evaluating the eco-design of digital 
 - **Project Management:** Create, track, and compare multiple projects from a dashboard
 - **Real-Time Scoring:** Instantly calculates scores with ranking (A to E) and radar/bar chart visualizations
 - **Score Interpretation:** Contextual feedback on your results with improvement guidance
+- **Backup & Restore:** Export all projects to a JSON file and import them back, in the same or another browser
+- **Sample Project:** Load a fictitious, fully evaluated project from the empty dashboard to explore the results
 - **Desktop App:** Native application via Tauri (macOS, Windows, Linux)
+- **Self-Hostable:** Static build, served by any web server or by the provided Docker image
 - **Accessible:** WCAG AA compliant, keyboard navigable, dark/light theme
 - **Eco-Designed:** Lightweight static pages, no external scripts, minimal JavaScript
 
@@ -100,10 +103,15 @@ npm run preview
 | `npm run preview`         | Preview production build locally                  |
 | `npm run dev:desktop`     | Start desktop app in dev mode (hot reload)        |
 | `npm run build:desktop`   | Build native desktop app (DMG, EXE, DEB)          |
-| `npm run test:run`        | Run unit tests (Vitest)                           |
+| `npm run test`            | Run unit tests in watch mode (Vitest)             |
+| `npm run test:run`        | Run unit tests once (Vitest)                      |
 | `npm run test:e2e`        | Run e2e tests (Playwright)                        |
+| `npm run test:e2e:ui`     | Run e2e tests in the Playwright UI                |
 | `npm run lint`            | Run ESLint check                                  |
 | `npm run lint:fix`        | Run ESLint with auto-fix                          |
+| `npm run deploy:cellar`   | Deploy `./dist/` to Clever Cloud Cellar (see [deployment](docs/deployment.md)) |
+
+E2E tests start the dev server on port 4321. If that port is taken, set another one: `E2E_PORT=4329 npm run test:e2e`.
 
 ## 🚀 Project Structure
 
@@ -123,7 +131,22 @@ src/
 src-tauri/              # Tauri desktop app (Rust)
 tests/                  # Unit tests (Vitest)
 e2e/                    # E2E tests (Playwright)
+docs/                   # Specs, ADRs and deployment guide
+scripts/                # Deployment and maintenance scripts
+plans/                  # Implementation plans, one per issue
+.claude/                # AI agent rules, skills and agents (see AGENTS.md)
 ```
+
+## 🐳 Self-Hosting
+
+The web app is a static site: `npm run build` produces `./dist/`, which any web server can serve. A Docker image (nginx) is provided for convenience:
+
+```sh
+docker build -t zats-greenscore .
+docker run -d -p 8080:80 zats-greenscore
+```
+
+See [docs/deployment.md](docs/deployment.md#self-hosting-with-docker) for details (headers, reverse proxy). The official site runs on Clever Cloud Cellar.
 
 ## 🖥️ Desktop Application (Tauri)
 
@@ -149,7 +172,7 @@ We follow the **Integrated Repo** pattern. The benefits are:
 
 ### Short-Term Goals
 
-- Add export options (e.g., PDF reports of results)
+- Add PDF reports of results (JSON backup of projects is available)
 - Add more evaluation frameworks
 - Optimize performance for mobile users
 
@@ -162,7 +185,7 @@ We follow the **Integrated Repo** pattern. The benefits are:
 
 ## 🤝 Contributing
 
-Contributions are welcome! Contributing rules will come soon.
+Contributions are welcome! Contributing rules will come soon. Guidance for AI coding agents is in [AGENTS.md](AGENTS.md).
 
 ## 📝 License
 

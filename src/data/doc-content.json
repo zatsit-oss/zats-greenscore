@@ -80,7 +80,7 @@
       "questions": [
         {
           "question": "Where is my data stored?",
-          "answer": "All data is stored locally in your browser's localStorage. Nothing is sent to external servers. Your evaluations remain private and on your device."
+          "answer": "All data is stored locally in your browser's localStorage. Nothing is sent to external servers. Your evaluations remain private and on your device. Because the data is tied to this browser, clearing its storage or switching browsers loses it: use \"Export projects\" to keep a backup."
         },
         {
           "question": "Can I have multiple evaluations on one project?",
@@ -91,8 +91,12 @@
           "answer": "Yes, your answers are saved automatically as you complete the questionnaire. You can leave and come back at any time."
         },
         {
-          "question": "Can I export my results?",
-          "answer": "Export functionality is planned for a future release. For now, you can view your results on the project detail page."
+          "question": "Can I back up or move my projects?",
+          "answer": "Yes. On the dashboard, \"Export projects\" downloads all your projects as a JSON file (greenscore-projects-YYYY-MM-DD.json). \"Import projects\" restores them, from that file or from pasted JSON, in this or another browser. If a project with the same name already exists, you choose once for all of them: Overwrite or Skip existing."
+        },
+        {
+          "question": "Can I try the tool without filling in a questionnaire?",
+          "answer": "Yes. When you have no project yet, click \"Load a sample project\" on the dashboard. It adds a fictitious project with both evaluations completed, so you can explore the results pages. It is a regular project: you can delete it at any time."
         }
       ]
     }

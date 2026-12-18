@@ -30,4 +30,5 @@
 ## Content Security
 - Avoid `dangerouslySetInnerHTML` or equivalent
 - Sanitize any user-provided content before display
-- Use CSP headers in production (configured in nginx.conf)
+- The Docker self-hosting image sends a CSP (`nginx.conf`); keep it free of `'unsafe-eval'`, so never evaluate code from strings (`eval`, `new Function`)
+- The official Cellar hosting sends no CSP header (whether Cellar can set one: not verified)
