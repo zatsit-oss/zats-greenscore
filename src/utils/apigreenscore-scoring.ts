@@ -4,19 +4,55 @@ import type { Question, Answers } from '../types/apigreenscore'
 // Re-export types for backward compatibility
 export type { Question, Answers } from '../types/apigreenscore'
 
+/**
+ * Evaluates an arithmetic formula (numbers, `x`, + - * /, parentheses, unary minus)
+ * with a small recursive-descent parser. No code is executed, so it works under a
+ * Content-Security-Policy without 'unsafe-eval'.
+ */
+export const evaluateFormula = (formula: string, x: number): number => {
+  const tokens = formula.match(/\d+(?:\.\d+)?|\.\d+|[x+\-*/()]|\S/g) ?? []
+  let pos = 0
+
+  const parseExpression = (): number => {
+    let value = parseTerm()
+    while (tokens[pos] === '+' || tokens[pos] === '-') {
+      value = tokens[pos++] === '+' ? value + parseTerm() : value - parseTerm()
+    }
+    return value
+  }
+
+  const parseTerm = (): number => {
+    let value = parseFactor()
+    while (tokens[pos] === '*' || tokens[pos] === '/') {
+      value = tokens[pos++] === '*' ? value * parseFactor() : value / parseFactor()
+    }
+    return value
+  }
+
+  const parseFactor = (): number => {
+    const token = tokens[pos++]
+    if (token === '-') return -parseFactor()
+    if (token === '+') return parseFactor()
+    if (token === 'x') return x
+    if (token === '(') {
+      const value = parseExpression()
+      if (tokens[pos++] !== ')') throw new Error('Missing closing parenthesis')
+      return value
+    }
+    if (token !== undefined && /^(\d|\.\d)/.test(token)) return Number(token)
+    throw new Error(`Unexpected token: ${token ?? 'end of formula'}`)
+  }
+
+  const result = parseExpression()
+  if (pos !== tokens.length) throw new Error(`Unexpected token: ${tokens[pos]}`)
+  return result
+}
+
 const safeEvaluate = (formula: string, x: number): number => {
   try {
-    // Basic safety check: allow only numbers, x, basic operators, and parens
-    if (!/^[\d\s.+\-*/()x]+$/.test(formula)) {
-      console.error(`Invalid formula format: ${formula}`)
-      return 0
-    }
-
-    const expression = formula.replace(/x/g, x.toString())
-
-    // Use Function constructor for evaluation (safer than eval, but still requires sanitized input)
-    // We know expression only contains safe chars due to regex check above
-    return new Function(`return ${expression}`)()
+    const result = evaluateFormula(formula, x)
+    if (!Number.isFinite(result)) throw new Error('Result is not a finite number')
+    return result
   } catch (e) {
     console.error(`Error evaluating formula: ${formula} with x=${x}`, e)
     return 0
