@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- API Green Score: formulas are evaluated without `new Function`, so the score stays correct under a Content-Security-Policy without `'unsafe-eval'` (#78)
 - Accessibility: toasts are announced by screen readers through live regions present from page load, and each project card link has a unique accessible name ("View project details: <name>") (#76)
 
 ### Documentation

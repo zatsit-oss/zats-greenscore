@@ -92,7 +92,7 @@
         },
         {
           "question": "Can I back up or move my projects?",
-          "answer": "Yes. On the dashboard, \"Export projects\" downloads all your projects as a JSON file (greenscore-projects-YYYY-MM-DD.json). \"Import projects\" restores them, from that file or from pasted JSON, in this or another browser. If a project with the same name already exists, you choose once for all of them: Overwrite or Skip existing."
+          "answer": "Yes. On the dashboard, \"Export projects\" downloads all your projects as a JSON file (greenscore-projects-YYYY-MM-DD.json). \"Import projects\" restores them, from that file or from pasted JSON, in this or another browser. If a project with the same name already exists, you choose once for all of them: Overwrite, Skip existing, or Cancel."
         },
         {
           "question": "Can I try the tool without filling in a questionnaire?",

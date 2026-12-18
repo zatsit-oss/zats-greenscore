@@ -27,7 +27,9 @@ npm run deploy:cellar
 ```
 
 Instead of `~/.s3cfg`, the credentials can be passed as environment variables
-(this is what CI does): `CELLAR_ADDON_KEY_ID` and `CELLAR_ADDON_KEY_SECRET`. The
+(`CELLAR_ADDON_KEY_ID` and `CELLAR_ADDON_KEY_SECRET`). The script then puts the
+keys on the `s3cmd` command line, which is why CI writes `~/.s3cfg` from the
+secrets instead. The
 target bucket defaults to `greenscore.zatsit.fr` and can be changed with
 `CELLAR_BUCKET`.
 
@@ -86,6 +88,10 @@ docker build -t zats-greenscore .
 docker run -d -p 8080:80 zats-greenscore
 # then open http://localhost:8080
 ```
+
+`docker-compose.yml` does the same on port 80 (`docker compose up -d`) and mounts
+`nginx.conf` read-only, so the nginx configuration can be changed without
+rebuilding the image.
 
 The image builds the site with Node 22, then serves `./dist/` with nginx. The
 nginx configuration:

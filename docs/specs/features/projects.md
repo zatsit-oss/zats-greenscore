@@ -56,14 +56,14 @@ interface Evaluation {
 
 ### Project creation
 
-1. Click on "+ New Project" (navigation bar or empty dashboard)
+1. Click on "+ New Project" (navigation bar) or "+ Create your first project" (empty dashboard)
 2. Enter the name and the description (both required)
 3. Select the evaluation type (API Green Score or EROOM)
 4. The ID and dates are generated, and the questionnaire of the chosen framework opens
 
 ### Project list (dashboard)
 
-- Display of all projects, in storage order (no sorting)
+- Display of all projects that have at least one evaluation, in storage order (no sorting)
 - Filter by evaluation type
 - Each card shows one score badge per evaluation type
 - Actions: open the project (the whole card is a link), delete (with confirmation)
@@ -89,7 +89,7 @@ interface Evaluation {
 
 - "Export projects" on the dashboard downloads all projects as `greenscore-projects-YYYY-MM-DD.json` (`src/services/project-transfer-service.ts`)
 - "Import projects" (dashboard, or empty-dashboard hero) accepts that file or pasted JSON; entries without the minimal project structure are ignored, and nothing is written if no valid project is found
-- Projects whose name already exists trigger a single choice for all of them: overwrite or skip existing
+- Projects whose name already exists trigger a single choice for all of them: overwrite, skip existing, or cancel the import
 
 ### Sample project
 
@@ -102,7 +102,7 @@ interface Evaluation {
 
 ### First launch
 ```
-Home → No project → hero with "+ New Project", "Import projects" and "Load a sample project"
+Home → No project → hero with "+ Create your first project", "Import projects" and "Load a sample project"
 ```
 
 ### User with projects

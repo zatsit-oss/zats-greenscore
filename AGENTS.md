@@ -50,6 +50,7 @@ Project-specific guidelines for AI assistants working on this codebase. `CLAUDE.
 src/
 ├── components/         # Astro components
 │   └── audit/          # Audit questionnaire components
+│       ├── apigreenscore/  # API Green Score-specific components
 │       └── eroom/      # EROOM-specific components
 ├── data/               # Static data (survey questions, EROOM model, sample project, doc/about content)
 ├── layouts/            # Page layouts
